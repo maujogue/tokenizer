@@ -2,13 +2,13 @@
 
 This guide assumes the token is already deployed on **Sepolia** at:
 
-`0xDC23D0Cb05f22441704C7598829fba446fcBFba6`
+`0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8`
 
 If that deployment was built from an older version of `EvalToken42.sol` (e.g. **`requestEvaluation`** / **`completeEvaluation`**), compile and attach to bytecode that matches **this** repo before following **`sendEvalPoint`** steps.
 
 The **owner (admin)** who can **`mint`** is:
 
-`0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
+`0xB2908071816FffE74c7d4C2fb258569FfC468fEE`
 
 ---
 
@@ -44,7 +44,7 @@ You need the **ABI** that matches the deployed bytecode (source must match what 
 1. Still in **Deploy & Run Transactions**:
    - **Contract** dropdown: choose `EvalToken42`.
    - In **At Address** field, paste:  
-     `0xDC23D0Cb05f22441704C7598829fba446fcBFba6`
+     `0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8`
    - Click **At Address**.
 2. Remix shows an instance under **Deployed Contracts** — expand it to see all public functions and the ERC-20 helpers (`balanceOf`, `transfer`, etc.).
 
@@ -57,7 +57,7 @@ With any connected account:
 1. **`decimals`** — should return **0** (whole tokens only).
 2. **`name`** / **`symbol`** — `EvalToken42` / `ET42`.
 3. **`admin`** — should return  
-   `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`  
+   `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`  
    (the deployer / minter).
 4. **`balanceOf`** — enter an address (e.g. your own) and call to see **ET42** balance (not ETH).
 
@@ -70,8 +70,8 @@ There are two **`mint`** overloads (Remix lists both; pick the matching fields):
 **Single recipient (usual case)** — **`mint(to, amount)`**
 
 1. Connect MetaMask as **owner**:  
-   `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
-2. **`mint`** with parameters **`address to`** and **`uint256 amount`**  
+   `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`
+2. **`mint(to, amount)`**  
    - `to`: e.g. the **second** account address (or yourself).  
    - `amount`: integer with **no fractional part** (decimals = 0), e.g. `10`.
 3. Submit the transaction; confirm in MetaMask.  

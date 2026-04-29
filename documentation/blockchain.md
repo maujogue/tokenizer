@@ -60,11 +60,11 @@
 ### Links
 - [yt tutorial (15hours)](https://www.youtube.com/watch?v=M576WGiDBdQ&list=PLTwiqKOPckq-jVx4kR-yHJQe19SrmYf_i)
 - [google cloud faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia): to generate testnet currency
-- [etherscan](https://sepolia.etherscan.io/address/0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5): block explorer : see details of blockchain transaction
+- [etherscan](https://sepolia.etherscan.io/address/0xB2908071816FffE74c7d4C2fb258569FfC468fEE): block explorer : see details of blockchain transaction
 - [metamask](https://app.metamask.io): wallet
 - [blockchain demo](https://andersbrownworth.com/blockchain/)
 
-- [token42 etherscan](https://sepolia.etherscan.io/token/0xdc23d0cb05f22441704c7598829fba446fcbfba6)
+- [token42 etherscan](https://sepolia.etherscan.io/token/0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8)
 - [erc-20 specs](https://ethereum.org/developers/docs/standards/tokens/erc-20/)
 
 
