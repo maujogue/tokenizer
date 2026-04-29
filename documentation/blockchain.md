@@ -13,32 +13,49 @@
 	1. oracles -> off-chain computes/data
 
 ### Glossary
-- **testnest** : testing network, no real money. 
-- **mainnet** : "live" network, real money
-- **gas**: the currency fee to do anything on a blockchain (gas_price * gas = transaction fee)
-	- higher price -> faster processing (nodes choose to process blocks that give them more money)
-- **hash**: a unique fixed length string -> identifies a piece of data (sha256/ eth-> keccak256)
-- **genesis block**: first block of a blockchain (no previous data)
-- **block**: list of transactions mined together:
-	- block id
-	- nounce (number used once solution number)
-	- data (transaction rows)
-	- previous address 
-	- -> hash
-- **mining**:  finding a solution to a blockchain problem. for example: finding a hash that starts with 0000. nodes get paid when they find solutions
-- **private key**: used with DSA (digitial signature algorithm) to sign an asset
-- **public key** used to verify the owner of the same asset, without revealing the private key 
-	- ie: I can verify that a content is truthful but I can't replicate the signature
-- **node** : single instance of a decentralized system
-- **consensus/sybil resistance**: mechanism to agree on the state of the blockchain
-	- POW (proof of work): resolve mining challenge (miners get the rewards)
-	- POS (proof of stake): ONE node resolves the challenge, others are validating it (validators get the rewards) 99% less power hungry
-	- nakamoto: combination  of POW and longest chain rule
-	- the bigger the blockchain, the more secure it is
-- **sybil attacks**
-	- 51% attack: an entity tries to own the majority of the network to fork it 
-- **sharding**: separating a blockchain into several blockchain for performance
-- **ABI file**: application binary interface (after compilation of .sol), contains a json object with the functions and parameters of a contract
+**Networks & Environments**
+- **testnet**: testing network, no real money.
+- **mainnet**: "live" network, real money.
+
+**Basic Blockchain Structure**
+- **block**: a group of transactions mined together. Contains:
+    - block id
+    - nonce (number used once; solution number)
+    - data (transaction records)
+    - previous block’s address/hash
+    - resulting hash
+- **genesis block**: first block of a blockchain (no previous data).
+
+**Cryptography & Keys**
+- **hash**: a unique, fixed-length string that identifies a piece of data (e.g., sha256 for Bitcoin; keccak256 for Ethereum).
+- **private key**: used with DSA (digital signature algorithm) to sign an asset.
+- **public key**: used to verify the owner of the asset, without revealing the private key (can verify authenticity but not reproduce the signature).
+
+**Nodes & Participation**
+- **node**: a single instance participating in a decentralized system.
+
+**Consensus, Security & Attacks**
+- **consensus/sybil resistance**: how the blockchain agrees on its current state:
+    - **POW (Proof of Work)**: miners solve computational challenges; get rewards.
+    - **POS (Proof of Stake)**: a selected node proposes a block; others validate (validators get rewards); much less energy-intensive.
+    - **Nakamoto consensus**: combines POW with "longest chain wins" rule.
+    - The bigger the blockchain, the more secure it generally is.
+- **sybil attacks**: when a single entity tries to control the network by creating many identities or gaining majority stake.
+    - **51% attack**: if an entity owns >50% of computational or staking power, it can try to fork or manipulate the network.
+
+**Block Production & Efficiency**
+- **mining**: solving a blockchain challenge (e.g., finding a hash with certain leading zeros); nodes get paid when successful.
+- **gas**: the fee paid to execute actions on a blockchain (`gas price * gas = transaction fee`).
+    - Higher gas prices result in faster processing since miners/prioritizers favor higher-fee transactions.
+- **sharding**: splitting a blockchain into multiple parallel chains ("shards") for performance.
+
+**Smart Contracts & Apps**
+- **ABI file**: Application Binary Interface, compiled from Solidity (`.sol`); contains a JSON object of contract functions and parameters.
+- **remix ide**: a web IDE to *compile* and *deploy* smart contracts; lots of built-in utilities.
+- **ERC-20**: the standard interface/specification for fungible tokens, commonly implemented via OpenZeppelin.
+- **OpenZeppelin**: an open-source library and platform to create standard, secure smart contracts and dApps.
+- **DAO (Decentralized Autonomous Organization)**: a group of people or entities who govern a project on-chain, usually by code-based voting.
+- **DAPP (Decentralized Application)**: any application that runs on a blockchain as its backend.
 
 ### Links
 - [yt tutorial (15hours)](https://www.youtube.com/watch?v=M576WGiDBdQ&list=PLTwiqKOPckq-jVx4kR-yHJQe19SrmYf_i)
@@ -50,9 +67,4 @@
 - [token42 etherscan](https://sepolia.etherscan.io/token/0xdc23d0cb05f22441704c7598829fba446fcbfba6)
 - [erc-20 specs](https://ethereum.org/developers/docs/standards/tokens/erc-20/)
 
-### How does the blockchain works
 
-### Solana contract coding
-- **remix ide** : *compiles* and  deploys contracts.
-- **ERC-20**: token standard
-- **OpenZeppelin**: open-source platform to create standard smart contracts and dapps

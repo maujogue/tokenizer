@@ -4,6 +4,8 @@ This guide assumes the token is already deployed on **Sepolia** at:
 
 `0xDC23D0Cb05f22441704C7598829fba446fcBFba6`
 
+If that deployment was built from an older version of `EvalToken42.sol` (e.g. **`requestEvaluation`** / **`completeEvaluation`**), compile and attach to bytecode that matches **this** repo before following **`sendEvalPoint`** steps.
+
 The **owner (admin)** who can **`mint`** is:
 
 `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
@@ -75,30 +77,19 @@ With any connected account:
 
 ---
 
-## 7. `requestEvaluation`
+## 7. `sendEvalPoint`
 
-**Requirement:** caller must hold **at least 1 ET42**.
+**Requirement:** caller must hold **≥ 1 ET42**, and **`to`** must differ from the caller (no **`approve`** needed—the function calls ERC-20 **`transfer(to, 1)`** internally).
 
-1. Ensure the connected account has balance **≥ 1** (owner can `mint` to that account first).
-2. Connect as that account.
-3. Call **`requestEvaluation`** (no arguments).
-4. One **1 ET42** is **burned** from the caller.  
-5. Check **`balanceOf`** for the caller — it should decrease by **1**.
+1. Connect as the account that will **send** the point.
+2. Call **`sendEvalPoint(to)`** with the recipient address (e.g. evaluator or evaluatee depending on your scenario).
+3. **1 ET42** moves from the **caller** to **`to`** via **`transfer`**. No **`mint`**—total supply is unchanged.
 
-**Negative test:** account with **0** ET42 → **`requestEvaluation`** should revert (`Not enough tokens`).
+**Negative tests:** **0** balance (or any **`transfer`** failure) → revert; **`to == msg.sender`** → revert (`Cannot send to yourself`).
 
 ---
 
-## 8. `completeEvaluation`
-
-1. Call **`completeEvaluation`** from any account that can pay gas.
-2. The contract **mints 1 ET42** to **`msg.sender`** (the caller), not via `mint` / admin.
-
-Use this to demonstrate the exact on-chain behaviour during your defense; if you treat this as a bug for a real system, say so in the README and document who is expected to call it in your scenario.
-
----
-
-## 9. ERC-20 basics (`transfer` / `approve` / `transferFrom`)
+## 8. ERC-20 basics (`transfer` / `approve` / `transferFrom`)
 
 - **`transfer`** — send ET42 to another address (standard ERC-20).
 - **`approve`** + **`transferFrom`** — optional flow for allowances (same as any ERC-20).
@@ -107,14 +98,13 @@ Decimals are **0**, so amounts are whole numbers only.
 
 ---
 
-## 10. Quick checklist
+## 9. Quick checklist
 
 | Check | Owner account | Second account |
 |--------|---------------|----------------|
 | `admin` matches deployer | Yes | Yes (read-only) |
 | `mint` succeeds | Yes | No (`Not admin`) |
-| `requestEvaluation` with balance ≥ 1 | Yes | Yes |
-| `requestEvaluation` with balance 0 | Reverts | Reverts |
-| `completeEvaluation` mints 1 to caller | Yes | Yes |
+| `sendEvalPoint` with balance ≥ 1, valid `to` | Yes | Yes |
+| `sendEvalPoint` with zero balance | Reverts | Reverts |
 
 This matches testing the **mandatory** behaviour of **EvalToken42** against the **Sepolia** deployment above.
