@@ -35,7 +35,7 @@ Short path: **Remix + MetaMask + Sepolia**. The **first account** you use to cli
 
 ## 3. Verify on a block explorer (optional)
 
-On [Sepolia Etherscan](https://sepolia.etherscan.io), use **Verify and Publish** with the same compiler settings and the **flattened** source (or standard JSON input), matching OpenZeppelin versions.
+ [Verify and publish](https://sepolia.etherscan.io/verifycontract) your contract on etherscan with the same compiler settings and the **flattened** source (or standard JSON input), matching OpenZeppelin versions.
 
 ---
 
