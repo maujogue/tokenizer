@@ -24,7 +24,7 @@ Short path: **Remix + MetaMask + Sepolia**. The **first account** you use to cli
 ## 2. Deploy (Remix)
 
 1. **Deploy & Run Transactions** → **Environment**: **Injected Provider — MetaMask**.
-2. Network: **Sepolia**. Account: the one that should be **admin** (e.g. `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`).
+2. Network: **Sepolia**. Account: the one that should be **admin** (e.g. `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`).
 3. **Contract**: select `EvalToken42`.
 4. Click **Deploy** → confirm in MetaMask.
 5. Copy the **contract address** from Remix under **Deployed Contracts**.

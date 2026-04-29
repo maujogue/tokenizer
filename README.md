@@ -11,12 +11,12 @@ In a full vision, issuing new evaluation capacity would not depend on trusting a
 | | |
 |---|---|
 | **Network** | Sepolia (Ethereum testnet) |
-| **Contract** | `0xDC23D0Cb05f22441704C7598829fba446fcBFba6` |
-| **Explorer** | [View on Sepolia Etherscan](https://sepolia.etherscan.io/token/0xDC23D0Cb05f22441704C7598829fba446fcBFba6) |
+| **Contract** | `0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8` |
+| **Explorer** | [View on Sepolia Etherscan](https://sepolia.etherscan.io/token/0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8) |
 
 The **deployer / owner** (`admin` in the contract) is:
 
-`0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
+`0xB2908071816FffE74c7d4C2fb258569FfC468fEE`
 
 Only that address can call **`mint`** (`onlyAdmin`). Any account with **≥ 1 ET42** can call **`sendEvalPoint`** (it uses ERC-20 **`transfer`** for **1** token; see `code/EvalToken42.sol`).
 
@@ -26,7 +26,7 @@ Only that address can call **`mint`** (`onlyAdmin`). Any account with **≥ 1 ET
 
 I created **two MetaMask accounts** for this project:
 
-1. **Owner (admin)** — `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`  
+1. **Owner (admin)** — `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`  
    I used this account to **deploy** the contract and to **`mint`** tokens.
 
 2. **Second account** — `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`  
