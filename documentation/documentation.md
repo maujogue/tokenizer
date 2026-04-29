@@ -2,7 +2,7 @@
 
 This guide assumes the token is already deployed on **Sepolia** at:
 
-`0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8`
+`0xaEa88852F4fa8f444AC0aC53A779c2e0aAE9fb49`
 
 If that deployment was built from an older version of `EvalToken42.sol` (e.g. **`requestEvaluation`** / **`completeEvaluation`**), compile and attach to bytecode that matches **this** repo before following **`sendEvalPoint`** steps.
 
@@ -44,7 +44,7 @@ You need the **ABI** that matches the deployed bytecode (source must match what 
 1. Still in **Deploy & Run Transactions**:
    - **Contract** dropdown: choose `EvalToken42`.
    - In **At Address** field, paste:  
-     `0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8`
+     `0xaEa88852F4fa8f444AC0aC53A779c2e0aAE9fb49`
    - Click **At Address**.
 2. Remix shows an instance under **Deployed Contracts** — expand it to see all public functions and the ERC-20 helpers (`balanceOf`, `transfer`, etc.).
 

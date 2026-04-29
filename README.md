@@ -11,8 +11,8 @@ In a full vision, issuing new evaluation capacity would not depend on trusting a
 | | |
 |---|---|
 | **Network** | Sepolia (Ethereum testnet) |
-| **Contract** | `0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8` |
-| **Explorer** | [View on Sepolia Etherscan](https://sepolia.etherscan.io/token/0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8) |
+| **Contract** | `0xaEa88852F4fa8f444AC0aC53A779c2e0aAE9fb49` |
+| **Explorer** | [View on Sepolia Etherscan](https://sepolia.etherscan.io/token/0xaEa88852F4fa8f444AC0aC53A779c2e0aAE9fb49) |
 
 The **deployer / owner** (`admin` in the contract) is:
 

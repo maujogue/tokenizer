@@ -64,7 +64,7 @@
 - [metamask](https://app.metamask.io): wallet
 - [blockchain demo](https://andersbrownworth.com/blockchain/)
 
-- [token42 etherscan](https://sepolia.etherscan.io/token/0xEb760E918ECBB45ECb9f5067cB31DBB065D0fcB8)
+- [token42 etherscan](https://sepolia.etherscan.io/token/0xaEa88852F4fa8f444AC0aC53A779c2e0aAE9fb49)
 - [erc-20 specs](https://ethereum.org/developers/docs/standards/tokens/erc-20/)
 
 
