@@ -1,0 +1,12 @@
+{
+  "name": "Fourvi42re",
+  "description": "42 rules over Lyon",
+  "image": "ipfs://bafybeihrmfbylb3onbfotp23zkzxnrmc7reixdrsnmvgrgxk7xo2ebinaa",
+  "properties": {
+    "artist": "maujogue"
+  },
+  "attributes": [
+    { "trait_type": "Artist", "value": "maujogue" },
+    { "trait_type": "Location", "value": "Lyon — Fourvière" }
+  ]
+}
