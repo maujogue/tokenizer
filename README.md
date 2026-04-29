@@ -18,7 +18,7 @@ The **deployer / owner** (`admin` in the contract) is:
 
 `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
 
-Only that address can call **`mint`** (`onlyAdmin`). Any account with **≥ 1 ET42** can call **`sendEvalPoint`** (it uses ERC-20 **`transfer`** for **1** token; see `code/EvalToken42.sol`).
+Only that address can call **`mint`** (`onlyAdmin`). **`mint`** comes in two forms: **`mint(to, amount)`** for a single recipient, or **`mint(to[], amounts[])`** for batch minting. Any account with **≥ 1 ET42** can call **`sendEvalPoint`** (it uses ERC-20 **`transfer`** for **1** token; see `code/EvalToken42.sol`).
 
 ---
 
@@ -46,7 +46,7 @@ I used the **[Google Cloud Sepolia faucet](https://cloud.google.com/application/
 
 - **Decimals** — I set **`decimals()` to `0`** so balances are **whole tokens** only. simple to reason about when 1 token represents one “evaluation point" as opposed to a 18-decimals number by default.
 
-- **Roles** — **`admin`** is the deployer. Only **`admin`** can **`mint`**. Any holder with a sufficient balance can call **`sendEvalPoint(to)`** to move **1 ET42** to another address using standard ERC-20 **`transfer`** under the hood. Ideally, we would have implemented multi-sign but it was more difficult.
+- **Roles** — **`admin`** is the deployer. Only **`admin`** can **`mint`** (single-recipient **`mint(to, amount)`** or batch **`mint(address[],uint256[])`**). Any holder with a sufficient balance can call **`sendEvalPoint(to)`** to move **1 ET42** to another address using standard ERC-20 **`transfer`** under the hood. Ideally, we would have implemented multi-sign but it was more difficult.
 
 - **Evaluation flow** — **`sendEvalPoint`** is the dedicated “evaluation point” transfer: **1 ET42** from the caller to **`to`**, implemented as **`transfer(to, 1)`** (no allowance step). Supply only changes through **`mint`**, not through **`sendEvalPoint`**.
 

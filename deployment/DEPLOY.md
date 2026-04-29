@@ -42,4 +42,4 @@ On [Sepolia Etherscan](https://sepolia.etherscan.io), use **Verify and Publish**
 ## 4. After deploy
 
 - In the README, record **network** + **contract address** + **owner address**.
-- Mint test balances with **`mint(to, amount)`** from the **admin** account for demos and peer evaluation.
+- Mint test balances from the **admin** account: either **`mint(to, amount)`** for one recipient, or **`mint(to[], amounts[])`** for several recipients in one transaction.

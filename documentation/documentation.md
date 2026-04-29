@@ -65,15 +65,24 @@ With any connected account:
 
 ## 6. `mint` — only the owner
 
+There are two **`mint`** overloads (Remix lists both; pick the matching fields):
+
+**Single recipient (usual case)** — **`mint(to, amount)`**
+
 1. Connect MetaMask as **owner**:  
    `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
-2. **`mint(to, amount)`**  
+2. **`mint`** with parameters **`address to`** and **`uint256 amount`**  
    - `to`: e.g. the **second** account address (or yourself).  
    - `amount`: integer with **no fractional part** (decimals = 0), e.g. `10`.
 3. Submit the transaction; confirm in MetaMask.  
 4. **`balanceOf`** on `to` should increase by `amount`.
 
-**Negative test:** switch MetaMask to the **second** account and call **`mint`** again. The transaction should **revert** with `Not admin` (only the owner can mint).
+**Batch (several recipients in one tx)** — **`mint(address[], uint256[])`**
+
+- **`to`**: array of addresses, **`amounts`**: parallel array of whole-token amounts (same length).  
+  Example idea: mint `5` to A and `3` to B — pass `to = [addrA, addrB]`, `amounts = [5, 3]`.
+
+**Negative test:** switch MetaMask to the **second** account and call either **`mint`**. The transaction should **revert** with `Not admin` (only the owner can mint).
 
 ---
 

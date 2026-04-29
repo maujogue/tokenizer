@@ -26,7 +26,14 @@ contract EvalToken42 is ERC20 {
         _;
     }
 
-    // @notice Creates new tokens and credits each address in `to` with the corresponding `amounts` (only callable by `admin`).
+    // @notice Creates `amount` new tokens and credits `to` (only callable by `admin`).
+    // @param to Recipient address.
+    // @param amount Whole-token amount (`decimals()` is 0).
+    function mint(address to, uint256 amount) public onlyAdmin {
+        _mint(to, amount);
+    }
+
+    // @notice Batch mint: credits each address in `to` with the corresponding entry in `amounts` (only callable by `admin`).
     // @param to Array of recipient addresses.
     // @param amounts Array of whole token amounts to mint for each recipient (must match `decimals() == 0`).
     function mint(address[] memory to, uint256[] memory amounts) public onlyAdmin {
@@ -35,6 +42,7 @@ contract EvalToken42 is ERC20 {
             _mint(to[i], amounts[i]);
         }
     }
+
     // @notice Moves exactly 1 ET42 token from caller to `to` using the ERC20 `transfer` method.
     // @param to Recipient address. Cannot be the caller.
     // @dev Will revert if sender does not have at least 1 token, if transfer fails, or if `to` is sender.
