@@ -16,7 +16,7 @@ The **owner (admin)** who can **`mint`** is:
 
 - [Remix IDE](https://remix.ethereum.org) in the browser.
 - MetaMask with the **Sepolia** network enabled and an account that holds **Sepolia ETH** (e.g. from a [Google Cloud Sepolia faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)).
-- Optional: a **second** MetaMask account to test non-owner behaviour (`0xB2908071816FffE74c7d4C2fb258569FfC468fEE` or any other address).
+- Optional: a **second** MetaMask account (address **different** from the owner) to test non-owner behaviour.
 
 ---
 
@@ -68,7 +68,7 @@ With any connected account:
 **Single recipient (usual case)** — **`mint(to, amount)`**
 
 1. Connect MetaMask as **owner**:  
-   `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
+   `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`
 2. **`mint(to, amount)`**  
    - `to`: e.g. the **second** account address (or yourself).  
    - `amount`: integer with **no fractional part** (decimals = 0), e.g. `10`.

@@ -29,7 +29,7 @@ I created **two MetaMask accounts** for this project:
 1. **Owner (admin)** — `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`  
    I used this account to **deploy** the contract and to **`mint`** tokens.
 
-2. **Second account** — `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`  
+2. **Second account** — a **different** MetaMask address from the owner (not listed here).  
    I used this to test behaviour as a **non-owner** (e.g. **`mint`** must revert, plus transfers, **`sendEvalPoint`**).
 
 I used the **[Google Cloud Sepolia faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)** to get **Sepolia ETH** for gas. No real money was required. (once a day per google account and per address though)
@@ -50,7 +50,7 @@ I used the **[Google Cloud Sepolia faucet](https://cloud.google.com/application/
 
 - **Evaluation flow** — **`sendEvalPoint`** is the dedicated “evaluation point” transfer: **1 ET42** from the caller to **`to`**, implemented as **`transfer(to, 1)`** (no allowance step). Supply only changes through **`mint`** / **`batchMint`**, not through **`sendEvalPoint`**.
 
-- **remix ide** — I used remix ide to compile and deploy the contract. It's a web-ide that's feature packed for begginers and allows us to easily test/deploy without code. Could have used hardhat/brownie/ape/web3 or other similar code libraries for web3 development.
+- **remix ide** — I used remix ide to compile and deploy the contract. It's a web-ide that's feature packed for beginers and allows us to easily test/deploy without code. Could have used hardhat/brownie/ape/web3 or other similar code libraries for web3 development.
 
 - **MetaMask** — I used metaMask because it connects easily to remix and is probably the most used wallet in the world.
 
