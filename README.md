@@ -18,7 +18,7 @@ The **deployer / owner** (`admin` in the contract) is:
 
 `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`
 
-Only that address can call **`mint`** (`onlyAdmin`). **`mint`** comes in two forms: **`mint(to, amount)`** for a single recipient, or **`mint(to[], amounts[])`** for batch minting. Any account with **≥ 1 ET42** can call **`sendEvalPoint`** (it uses ERC-20 **`transfer`** for **1** token; see `code/EvalToken42.sol`).
+Only that address can **`mint`** or **`batchMint`** (`onlyAdmin`): **`mint(to, amount)`** for a single recipient, or **`batchMint(to[], amounts[])`** for batch minting. Any account with **≥ 1 ET42** can call **`sendEvalPoint`** (it uses ERC-20 **`transfer`** for **1** token; see `code/EvalToken42.sol`).
 
 ---
 
@@ -46,9 +46,9 @@ I used the **[Google Cloud Sepolia faucet](https://cloud.google.com/application/
 
 - **Decimals** — I set **`decimals()` to `0`** so balances are **whole tokens** only. simple to reason about when 1 token represents one “evaluation point" as opposed to a 18-decimals number by default.
 
-- **Roles** — **`admin`** is the deployer. Only **`admin`** can **`mint`** (single-recipient **`mint(to, amount)`** or batch **`mint(address[],uint256[])`**). Any holder with a sufficient balance can call **`sendEvalPoint(to)`** to move **1 ET42** to another address using standard ERC-20 **`transfer`** under the hood. Ideally, we would have implemented multi-sign but it was more difficult.
+- **Roles** — **`admin`** is the deployer. Only **`admin`** can **`mint`** or **`batchMint`**. Any holder with a sufficient balance can call **`sendEvalPoint(to)`** to move **1 ET42** to another address using standard ERC-20 **`transfer`** under the hood. Ideally, we would have implemented multi-sign but it was more difficult.
 
-- **Evaluation flow** — **`sendEvalPoint`** is the dedicated “evaluation point” transfer: **1 ET42** from the caller to **`to`**, implemented as **`transfer(to, 1)`** (no allowance step). Supply only changes through **`mint`**, not through **`sendEvalPoint`**.
+- **Evaluation flow** — **`sendEvalPoint`** is the dedicated “evaluation point” transfer: **1 ET42** from the caller to **`to`**, implemented as **`transfer(to, 1)`** (no allowance step). Supply only changes through **`mint`** / **`batchMint`**, not through **`sendEvalPoint`**.
 
 - **remix ide** — I used remix ide to compile and deploy the contract. It's a web-ide that's feature packed for begginers and allows us to easily test/deploy without code. Could have used hardhat/brownie/ape/web3 or other similar code libraries for web3 development.
 
@@ -58,7 +58,7 @@ I used the **[Google Cloud Sepolia faucet](https://cloud.google.com/application/
 
 ## Security & trust model
 
-- **What I trust today** — I trust **`admin`** only for **creating supply** via **`mint`**. Everybody can verify **who holds how many ET42** and **which burns/mints** occurred.
+- **What I trust today** — I trust **`admin`** only for **creating supply** via **`mint`** / **`batchMint`**. Everybody can verify **who holds how many ET42** and **which burns/mints** occurred.
 
 - **Mainnet** — I would not ship this logic to mainnet without a better understanding of security and how to ammend smart contracts when deployed. Governance should also be improved so that the admin is not the only one who can mint, and we implement DAO (decentralized autonomous organization) for making any decision democratically.
 

@@ -36,7 +36,7 @@ contract EvalToken42 is ERC20 {
     // @notice Batch mint: credits each address in `to` with the corresponding entry in `amounts` (only callable by `admin`).
     // @param to Array of recipient addresses.
     // @param amounts Array of whole token amounts to mint for each recipient (must match `decimals() == 0`).
-    function mint(address[] memory to, uint256[] memory amounts) public onlyAdmin {
+    function batchMint(address[] memory to, uint256[] memory amounts) public onlyAdmin {
         require(to.length == amounts.length, "Length mismatch");
         for (uint256 i = 0; i < to.length; i++) {
             _mint(to[i], amounts[i]);

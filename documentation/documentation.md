@@ -63,26 +63,24 @@ With any connected account:
 
 ---
 
-## 6. `mint` — only the owner
-
-There are two **`mint`** overloads (Remix lists both; pick the matching fields):
+## 6. `mint` / `batchMint` — only the owner
 
 **Single recipient (usual case)** — **`mint(to, amount)`**
 
 1. Connect MetaMask as **owner**:  
-   `0xB2908071816FffE74c7d4C2fb258569FfC468fEE`
+   `0xADD0233f94F3aF089c5Cfbb1aD34Ae547D9cc4f5`
 2. **`mint(to, amount)`**  
    - `to`: e.g. the **second** account address (or yourself).  
    - `amount`: integer with **no fractional part** (decimals = 0), e.g. `10`.
 3. Submit the transaction; confirm in MetaMask.  
 4. **`balanceOf`** on `to` should increase by `amount`.
 
-**Batch (several recipients in one tx)** — **`mint(address[], uint256[])`**
+**Batch (several recipients in one tx)** — **`batchMint(to, amounts)`**
 
 - **`to`**: array of addresses, **`amounts`**: parallel array of whole-token amounts (same length).  
   Example idea: mint `5` to A and `3` to B — pass `to = [addrA, addrB]`, `amounts = [5, 3]`.
 
-**Negative test:** switch MetaMask to the **second** account and call either **`mint`**. The transaction should **revert** with `Not admin` (only the owner can mint).
+**Negative test:** switch MetaMask to the **second** account and call **`mint`** or **`batchMint`**. The transaction should **revert** with `Not admin` (only the owner can mint).
 
 ---
 
@@ -112,7 +110,7 @@ Decimals are **0**, so amounts are whole numbers only.
 | Check | Owner account | Second account |
 |--------|---------------|----------------|
 | `admin` matches deployer | Yes | Yes (read-only) |
-| `mint` succeeds | Yes | No (`Not admin`) |
+| `mint` / `batchMint` succeed | Yes | No (`Not admin`) |
 | `sendEvalPoint` with balance ≥ 1, valid `to` | Yes | Yes |
 | `sendEvalPoint` with zero balance | Reverts | Reverts |
 
